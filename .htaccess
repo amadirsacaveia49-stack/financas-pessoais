@@ -1,0 +1,18 @@
+# ── Ficheiro .htaccess — raiz do backend ──
+# Passa o header Authorization ao PHP (necessário no Apache)
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# Alternativa para alguns servidores:
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# Segurança: bloquear acesso directo a ficheiros sensíveis
+<Files "database.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+<Files "jwt.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
